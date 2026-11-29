@@ -22,6 +22,10 @@ module.exports = (options, webpack) => ({
   mode: "development",
   resolve: {
     ...options.resolve,
+    alias: {
+      ...options.resolve.alias,
+      "@src": path.resolve(__dirname, "src"),
+    },
     extensionAlias: { ".js": [".ts", ".js"] },
   },
   plugins: [
