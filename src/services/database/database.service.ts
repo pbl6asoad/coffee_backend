@@ -7,10 +7,7 @@ export class DatabaseService {
 
     public async checkConnection () {
         return await this.dataSource.query('SELECT current_database()');
-        // const connection = this.dataSource
-        //     .createQueryBuilder()
-        //     .select('clients.*')
-        //     .from('clients', 'clients')
-        //     .getRawMany()
     }
+
+
 }
