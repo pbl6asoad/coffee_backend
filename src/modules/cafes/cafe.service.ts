@@ -26,11 +26,13 @@ export class CafeService {
 
   async create(dto: CreateCafeDto): Promise<Cafe> {
     const cafe = this.cafesRepository.create(dto);
+
     return this.cafesRepository.save(cafe);
   }
 
   async patch(id: number, dto: CreateCafeDto) {
     const result = await this.cafesRepository.update(id, { name: dto.name });
+    
     return result;
   }
 }

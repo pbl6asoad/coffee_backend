@@ -12,6 +12,7 @@ import { Client } from "./modules/clients/client.entity.js";
 import { Cup } from "./modules/cups/cup.entity.js";
 import { Transaction } from "./modules/transactions/transaction.entity.js";
 // import { CafesController } from './modules/cafes/controller/cafes.controller';
+import { CupLifecycleModule } from './modules/cup-lifecycle/cup-lifecycle.module.js';
 
 @Module({
   // controllers: [AppController, CatsController],
@@ -29,6 +30,7 @@ import { Transaction } from "./modules/transactions/transaction.entity.js";
     ClientsModule,
     CafesModule,
     CupsModule,
+    CupLifecycleModule,
   ],
   // controllers: [CafesController],
   // providers: [DatabaseService],

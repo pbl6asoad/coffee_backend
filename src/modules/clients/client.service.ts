@@ -17,7 +17,11 @@ export class ClientService {
 
   async findOne(id: number): Promise<Client> {
     const item = await this.repository.findOneBy({ id });
-    if (!item) throw new NotFoundException('Client not found');
+
+    if (!item) {
+      throw new NotFoundException('Client not found');
+    }
+
     return item;
   }
 
@@ -26,14 +30,24 @@ export class ClientService {
   }
 
   async patch(id: number, dto: UpdateClientDto): Promise<Client> {
-    if (Object.keys(dto).length === 0) throw new BadRequestException('No fields to update');
+    if (Object.keys(dto).length === 0) {
+      throw new BadRequestException('No fields to update');
+    }
+
     const result = await this.repository.update(id, dto);
-    if (!result.affected) throw new NotFoundException('Client not found');
+    
+    if (!result.affected) {
+      throw new NotFoundException('Client not found');
+    }
+    
     return this.findOne(id);
   }
 
   async remove(id: number): Promise<void> {
     const result = await this.repository.delete(id);
-    if (!result.affected) throw new NotFoundException('Client not found');
+
+    if (!result.affected) {
+      throw new NotFoundException('Client not found');
+    }
   }
 }
