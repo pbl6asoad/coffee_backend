@@ -4,15 +4,22 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && tsc --project tsconfig.services.json",
     "prestart": "npm run build",
     "start": "node dist/main.js --watch",
-    "start:dev": "nest build --webpack --webpackPath webpack-hmr.config.cjs --watch"
+    "start:dev": "nest build --webpack --webpackPath webpack-hmr.config.cjs --watch",
+    "start:gateway": "node dist/services/gateway/main.js",
+    "start:auth": "node dist/services/auth/main.js",
+    "start:sms": "node dist/services/sms/main.js",
+    "start:lb": "node dist/services/load-balancer/main.js",
+    "test": "npm run build && node --test test/*.test.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",
+    "@nestjs/jwt": "^11.0.2",
     "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/swagger": "^11.4.8",
     "@nestjs/typeorm": "^12.0.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
