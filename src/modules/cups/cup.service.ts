@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -26,10 +27,14 @@ export class CupService {
   }
 
   create(dto: CreateCupDto): Promise<Cup> {
-    return this.repository.save(this.repository.create(dto));
+    return this.repository.save(this.repository.create({ ...dto, qr_code: randomUUID() }));
   }
 
   async patch(id: number, dto: UpdateCupDto): Promise<Cup> {
+    if (Object.hasOwn(dto, 'qr_code')) {
+      throw new BadRequestException('QR code cannot be changed');
+    }
+
     if (Object.keys(dto).length === 0) {
       throw new BadRequestException('No fields to update');
     }

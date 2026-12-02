@@ -6,12 +6,15 @@
   "scripts": {
     "build": "tsc && tsc --project tsconfig.services.json",
     "prestart": "npm run build",
-    "start": "node dist/main.js --watch",
-    "start:dev": "nest build --webpack --webpackPath webpack-hmr.config.cjs --watch",
+    "start": "npm run start:core",
+    "start:core": "node --env-file-if-exists=.env dist/main.js",
+    "start:dev": "node --env-file-if-exists=.env node_modules/@nestjs/cli/bin/nest.js build --webpack --webpackPath webpack-hmr.config.cjs --watch",
     "start:gateway": "node dist/services/gateway/main.js",
     "start:auth": "node dist/services/auth/main.js",
     "start:sms": "node dist/services/sms/main.js",
     "start:lb": "node dist/services/load-balancer/main.js",
+    "db:migrate": "node --env-file-if-exists=.env node_modules/typeorm/cli.js migration:run -d dist/services/database/data-source.js",
+    "db:seed": "node --env-file-if-exists=.env dist/services/database/seed.js",
     "test": "npm run build && node --test test/*.test.mjs"
   },
   "dependencies": {

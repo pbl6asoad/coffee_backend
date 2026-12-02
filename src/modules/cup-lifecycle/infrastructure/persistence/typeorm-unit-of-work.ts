@@ -45,7 +45,6 @@ class TypeOrmCupLifecycleWork implements CupLifecycleWork {
       cupEntity.status,
       cupEntity.holder_type,
       cupEntity.holder_cafe_id,
-      cupEntity.holder_client_id,
     );
   }
 
@@ -62,7 +61,6 @@ class TypeOrmCupLifecycleWork implements CupLifecycleWork {
         status: _cup.status,
         holder_type: _cup.holderType,
         holder_cafe_id: _cup.holderCafeId,
-        holder_client_id: _cup.holderClientId
     })
     
     if(result.affected !== 1) {

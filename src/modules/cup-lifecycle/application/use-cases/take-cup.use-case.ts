@@ -27,7 +27,7 @@ export class TakeCupUseCase {
         throw new CupLifecycleNotFoundError('Кофейня не найдена');
       }
 
-      cup.takeBy(command.clientId, command.cafeId);
+      cup.takeFrom(command.cafeId);
 
       await work.saveCup(cup);
 

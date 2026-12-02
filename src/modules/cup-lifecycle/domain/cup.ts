@@ -9,7 +9,6 @@ export class Cup {
     private _status: CupStatus,
     private _holderType: 'cafe' | 'client',
     private _holderCafeId: number | null,
-    private _holderClientId: number | null,
   ) {}
 
   get status(): CupStatus {
@@ -24,11 +23,7 @@ export class Cup {
     return this._holderCafeId;
   }
 
-  get holderClientId(): number | null {
-    return this._holderClientId;
-  }
-
-  takeBy(clientId: number, cafeId: number): void {
+  takeFrom(cafeId: number): void {
     if (this._status !== 'ready') {
       throw new CupCannotBeTakenError('Стакан не готов к выдаче');
     }
@@ -40,6 +35,5 @@ export class Cup {
     this._status = 'taken';
     this._holderType = 'client';
     this._holderCafeId = null;
-    this._holderClientId = clientId;
   }
 }

@@ -1,13 +1,11 @@
 import { Injectable } from '@nestjs/common';
-import { DataSource } from 'typeorm'
+import { DataSource } from 'typeorm';
 
 @Injectable()
 export class DatabaseService {
-    constructor(private readonly dataSource: DataSource) {}
+  constructor(private readonly dataSource: DataSource) {}
 
-    public async checkConnection () {
-        return await this.dataSource.query('SELECT current_database()');
-    }
-
-
+  async checkConnection(): Promise<void> {
+    await this.dataSource.query('SELECT 1');
+  }
 }
